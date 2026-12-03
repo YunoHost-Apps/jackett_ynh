@@ -11,8 +11,8 @@ _set_BasePathOverride() {
         path_or_null="\"$path\""
     fi
 
-    jq ".BasePathOverride = $path_or_null" "$install_dir/.config/Jackett/ServerConfig.json" \
-        > "$install_dir/.config/Jackett/ServerConfig.json.tmp"
-    mv "$install_dir/.config/Jackett/ServerConfig.json.tmp" "$install_dir/.config/Jackett/ServerConfig.json"
-    chown $app:$app "$install_dir/.config/Jackett/ServerConfig.json"
+    jq ".BasePathOverride = $path_or_null" "$data_dir/ServerConfig.json" \
+        > "$data_dir/ServerConfig.json.tmp"
+    mv "$data_dir/ServerConfig.json.tmp" "$data_dir/ServerConfig.json"
+    chown $app:$app "$data_dir/ServerConfig.json"
 }

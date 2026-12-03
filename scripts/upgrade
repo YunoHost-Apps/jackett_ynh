@@ -11,12 +11,20 @@ ynh_script_progression "Stopping $app's systemd service..."
 ynh_systemctl --service=$app --action="stop" --log_path="systemd" --wait_until="Jackett stopped"
 
 #=================================================
+# Backwards compatibility
+#=================================================
+
+if ynh_app_upgrading_from_version_before 0.25.77~ynh1; then
+  mv $install_dir/.config/Jackett/* $data_dir/
+fi
+
+#=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
 # Download, check integrity, uncompress and patch the source from app.src
-ynh_setup_source --dest_dir="$install_dir" --full_replace --keep=".config"
+ynh_setup_source --dest_dir="$install_dir" --full_replace
 
 _set_BasePathOverride
 
