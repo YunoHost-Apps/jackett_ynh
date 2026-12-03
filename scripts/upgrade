@@ -8,7 +8,15 @@ source /usr/share/yunohost/helpers
 #=================================================
 ynh_script_progression "Stopping $app's systemd service..."
 
-ynh_systemctl --service=$app --action="stop"
+ynh_systemctl --service=$app --action="stop" --log_path="systemd" --wait_until="Jackett stopped"
+
+#=================================================
+# Backwards compatibility
+#=================================================
+
+if ynh_app_upgrading_from_version_before 0.25.77~ynh1; then
+  mv $install_dir/.config/Jackett/* $data_dir/
+fi
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
@@ -16,7 +24,7 @@ ynh_systemctl --service=$app --action="stop"
 ynh_script_progression "Upgrading source files..."
 
 # Download, check integrity, uncompress and patch the source from app.src
-ynh_setup_source --dest_dir="$install_dir" --full_replace --keep=".config"
+ynh_setup_source --dest_dir="$install_dir" --full_replace
 
 _set_BasePathOverride
 
@@ -30,7 +38,7 @@ ynh_config_add_nginx
 
 # Create a dedicated systemd config
 ynh_config_add_systemd
-yunohost service add "$app" --description="API support for torrent trackers" --log="/var/log/$app/$app.log"
+yunohost service add "$app" --description="API support for torrent trackers" --log="$data_dir/log.txt"
 
 # Use logrotate to manage app-specific logfile(s)
 ynh_config_add_logrotate
@@ -40,7 +48,7 @@ ynh_config_add_logrotate
 #=================================================
 ynh_script_progression "Starting $app's systemd service..."
 
-ynh_systemctl --service="$app" --action="start"
+ynh_systemctl --service="$app" --action="start" --log_path="systemd" --wait_until="Application started."
 
 #=================================================
 # END OF SCRIPT

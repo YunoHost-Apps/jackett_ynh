@@ -9,6 +9,12 @@ test_format = 1.0
     # ------------
 
     # -------------------------------
+    # Commits to test upgrade from
+    # -------------------------------
+
+     test_upgrade_from.fd5f419712addbf8d35740bf5014fc6cc6a5c468.name = "Upgrade from 0.25.72~ynh1"
+
+    # -------------------------------
     # Default args to use for install
     # -------------------------------
 
@@ -18,9 +24,3 @@ test_format = 1.0
     # ugly hack to make tests enable cookies,
     # otherwise UI says 'Enable cookies' and fails
     default.logged_on_sso = true
-
-    # -------------------------------
-    # Commits to test upgrade from
-    # -------------------------------
-
-    # test_upgrade_from.dbcf6acc1bcdb4bd3b2d8e57a48f5e1c7594d8c7.name = "Upgrade from 0.22.1425~ynh1"
