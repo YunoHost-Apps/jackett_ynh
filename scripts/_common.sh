@@ -14,4 +14,5 @@ _set_BasePathOverride() {
     jq ".BasePathOverride = $path_or_null" "$install_dir/.config/Jackett/ServerConfig.json" \
         > "$install_dir/.config/Jackett/ServerConfig.json.tmp"
     mv "$install_dir/.config/Jackett/ServerConfig.json.tmp" "$install_dir/.config/Jackett/ServerConfig.json"
+    chown $app:$app "$install_dir/.config/Jackett/ServerConfig.json"
 }
