@@ -34,7 +34,7 @@ ynh_script_progression "Configuring Jackett..."
 # Start a systemd service
 ynh_systemctl --service="$app" --action="start" --log_path="systemd" --wait_until="Application started." --timeout=30
 # Start a systemd service
-ynh_systemctl --service="$app" --action="stop" --log_path="systemd"
+ynh_systemctl --service="$app" --action="stop" --log_path="systemd" --wait_until="Jackett stopped"
 
 _set_BasePathOverride
 
@@ -44,7 +44,7 @@ _set_BasePathOverride
 ynh_script_progression "Starting $app's systemd service..."
 
 # Start a systemd service
-ynh_systemctl --service="$app" --action="start" --wait_until="Application started."
+ynh_systemctl --service="$app" --action="start" --log_path="systemd" --wait_until="Application started."
 
 #=================================================
 # END OF SCRIPT
