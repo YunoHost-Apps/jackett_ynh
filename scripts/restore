@@ -10,6 +10,7 @@ source /usr/share/yunohost/helpers
 ynh_script_progression "Restoring the app main directory..."
 
 ynh_restore "$install_dir"
+ynh_restore "$data_dir"
 
 #=================================================
 # RESTORE VARIOUS FILES
@@ -28,7 +29,7 @@ ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
 ynh_restore "/etc/systemd/system/$app.service"
 systemctl enable "$app.service" --quiet
 
-yunohost service add "$app" --description="API support for torrent trackers" --log="/var/log/$app/$app.log"
+yunohost service add "$app" --description="API support for torrent trackers" --log="$data_dir/log.txt"
 
 ynh_restore "/etc/logrotate.d/$app"
 
@@ -37,7 +38,7 @@ ynh_restore "/etc/logrotate.d/$app"
 #=================================================
 ynh_script_progression "Reloading NGINX and $app's systemd service..."
 
-ynh_systemctl --service="$app" --action="start"
+ynh_systemctl --service="$app" --action="start" --log_path="systemd" --wait_until="Application started."
 
 ynh_systemctl --service=nginx --action=reload
 

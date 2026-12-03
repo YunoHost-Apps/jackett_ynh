@@ -10,7 +10,7 @@ Type=simple
 User=__APP__
 Group=__APP__
 WorkingDirectory=__INSTALL_DIR__/
-ExecStart=/bin/sh "__INSTALL_DIR__/jackett_launcher.sh" --Port __PORT__ --NoUpdates
+ExecStart=/bin/sh "__INSTALL_DIR__/jackett_launcher.sh" --Port __PORT__ --NoUpdates --DataFolder=__DATA_DIR__
 TimeoutStopSec=30
 
 # Sandboxing options to harden security
