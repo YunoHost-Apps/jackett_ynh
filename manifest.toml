@@ -7,7 +7,7 @@ name = "Jackett"
 description.en = "API support for your favorite torrent trackers"
 description.fr = "API pour vos trackers torrent préférés"
 
-version = "0.25.221~ynh1"
+version = "0.25.232~ynh1"
 
 maintainers = ["Navan Chauhan"]
 
@@ -42,12 +42,12 @@ ram.runtime = "200M"
 
 [resources]
     [resources.sources.main]
-    amd64.url = "https://github.com/Jackett/Jackett/releases/download/v0.25.221/Jackett.Binaries.LinuxAMDx64.tar.gz"
-    amd64.sha256 = "3583496ccbf18dde2979724490a32df2ac7ba8cc496ba45e7bd70c990e926f43"
-    arm64.url = "https://github.com/Jackett/Jackett/releases/download/v0.25.221/Jackett.Binaries.LinuxARM64.tar.gz"
-    arm64.sha256 = "97df21b4e35a29e1787ea23e1dfc98752e2be987615edc667fcf69e9d979b737"
-    armhf.url = "https://github.com/Jackett/Jackett/releases/download/v0.25.221/Jackett.Binaries.LinuxARM32.tar.gz"
-    armhf.sha256 = "f2818d86775b8404dc267411ba04e085cbdd8a00a6565a955dceda5f0f31ff76"
+    amd64.url = "https://github.com/Jackett/Jackett/releases/download/v0.25.232/Jackett.Binaries.LinuxAMDx64.tar.gz"
+    amd64.sha256 = "9120d9535abcdf56ffe26c16e498779a508c35dce5095c404b7bc0eb51f31716"
+    arm64.url = "https://github.com/Jackett/Jackett/releases/download/v0.25.232/Jackett.Binaries.LinuxARM64.tar.gz"
+    arm64.sha256 = "ba048d8069f027b0bc9ffb181c400b28c85e9dfe8eb313bbe26ff73157a2f833"
+    armhf.url = "https://github.com/Jackett/Jackett/releases/download/v0.25.232/Jackett.Binaries.LinuxARM32.tar.gz"
+    armhf.sha256 = "c4c48666611e638b833c636f455a5a8e6e8c1816130b575b7f3f3e08353bbe8d"
 
     autoupdate.strategy = "latest_github_release"
     autoupdate.asset.amd64 = "^Jackett.Binaries.LinuxAMDx64.tar.gz$"
